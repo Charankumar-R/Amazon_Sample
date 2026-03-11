@@ -12,12 +12,15 @@ import utils.ExcelReader;
 import utils.RetryAnalyzer;
 
 public class CategoryTest extends BaseTest {
+@DataProvider(name = "categoryData")
+public Object[][] getCategoryData() {
+    ExcelReader excelReader = new ExcelReader("src/test/resources/testdata.xlsx");
+    Object[][] data = excelReader.getTestData("Categories");
 
-    @DataProvider(name = "categoryData")
-    public Object[][] getCategoryData() {
-        ExcelReader excelReader = new ExcelReader("src/test/resources/testdata.xlsx");
-        return excelReader.getTestData("Categories");
-    }
+    System.out.println("Category rows loaded: " + data.length);
+
+    return data;
+}
 
     @Test(description = "Verify Navigation and Product in Electronics Category", 
           dataProvider = "categoryData", 
